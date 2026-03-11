@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance - AgroDirect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">AgroDirect</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="finance.html" class="active">Finance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Financing Options</h1>
+            <p>Flexible payment plans for your farm machinery</p>
+        </div>
+    </section>
+
+    <section class="discount-banners">
+        <div class="container">
+            <div class="banner-grid">
+                <div class="discount-banner banner-spring">
+                    <h3>🌸 Spring Harvest Sale</h3>
+                    <p class="discount-text">15% OFF</p>
+                    <p>On all tractors and implements</p>
+                    <span class="validity">Valid till March 31</span>
+                </div>
+                <div class="discount-banner banner-monsoon">
+                    <h3>☔ Monsoon Special</h3>
+                    <p class="discount-text">20% OFF</p>
+                    <p>On irrigation equipment</p>
+                    <span class="validity">Valid till June 30</span>
+                </div>
+                <div class="discount-banner banner-year-end">
+                    <h3>🎉 Year-End Clearance</h3>
+                    <p class="discount-text">Up to 25% OFF</p>
+                    <p>On selected harvesters</p>
+                    <span class="validity">Limited stock</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="emi-calculator-section">
+        <div class="container">
+            <h2 class="section-title">EMI Calculator</h2>
+            <div class="calculator-card">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount (₹)</label>
+                        <input type="number" id="loanAmount" placeholder="e.g., 1250000" value="1250000">
+                    </div>
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (% per annum)</label>
+                        <input type="number" id="interestRate" placeholder="e.g., 8.5" value="8.5" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Loan Tenure</label>
+                        <div class="radio-group">
+                            <label class="radio-option"><input type="radio" name="tenure" value="12" checked><span>12 Months</span></label>
+                            <label class="radio-option"><input type="radio" name="tenure" value="24"><span>24 Months</span></label>
+                            <label class="radio-option"><input type="radio" name="tenure" value="36"><span>36 Months</span></label>
+                            <label class="radio-option"><input type="radio" name="tenure" value="60"><span>60 Months</span></label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-calculate" onclick="calculateEMI()">Calculate EMI</button>
+                </div>
+
+                <div class="calculator-result" id="emiResult" style="display: none;">
+                    <h3>Your EMI Breakdown</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <span class="result-label">Monthly EMI</span>
+                            <span class="result-value" id="monthlyEmi">₹0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Interest</span>
+                            <span class="result-value" id="totalInterest">₹0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Payment</span>
+                            <span class="result-value" id="totalAmount">₹0</span>
+                        </div>
+                    </div>
+                    <div class="payment-chart">
+                        <div class="chart-bar">
+                            <div class="bar-principal" id="principalBar"></div>
+                            <div class="bar-interest" id="interestBar"></div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #2d5016;"></span>
+                                <span>Principal: <span id="principalPercent">0%</span></span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #6b8e23;"></span>
+                                <span>Interest: <span id="interestPercent">0%</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="financing-details">
+        <div class="container">
+            <h2 class="section-title">Financing Details</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon">💳</div>
+                    <h3>Easy Approval</h3>
+                    <p>Quick loan approval within 24-48 hours with minimal documentation</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">📉</div>
+                    <h3>Low Interest Rates</h3>
+                    <p>Competitive interest rates starting from 8.5% per annum</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">🎯</div>
+                    <h3>Flexible Tenure</h3>
+                    <p>Choose from 12 to 60 months repayment period as per your convenience</p>
+                </div>
+                <div class="detail-card">
+                    <div class="detail-icon">🛡️</div>
+                    <h3>Insurance Options</h3>
+                    <p>Comprehensive insurance coverage available for your machinery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About AgroDirect</h4>
+                    <p>Your trusted marketplace for premium agricultural machinery and equipment.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="finance.html">Financing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Email: info@agrodirect.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroDirect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

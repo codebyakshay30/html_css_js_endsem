@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare - AgroDirect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">AgroDirect</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="compare.html" class="active">Compare</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Compare Machinery</h1>
+            <p>Side-by-side comparison of specifications and prices</p>
+        </div>
+    </section>
+
+    <section class="compare-section">
+        <div class="container">
+            <div class="compare-controls">
+                <div class="selection-tracker">
+                    <span id="selectedCount">0</span> items selected
+                </div>
+                <button class="btn btn-secondary" onclick="clearComparison()">Clear All</button>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📊</div>
+                <h3>No Items to Compare</h3>
+                <p>Go to the <a href="products.html">Products page</a> and add items to compare</p>
+            </div>
+
+            <div id="comparisonTable" class="comparison-table-wrapper" style="display: none;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th class="spec-column">Specifications</th>
+                            <th class="product-column" id="product1Header"></th>
+                            <th class="product-column" id="product2Header"></th>
+                            <th class="product-column" id="product3Header"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="spec-label">Product Image</td><td id="image1"></td><td id="image2"></td><td id="image3"></td></tr>
+                        <tr class="highlight-row"><td class="spec-label">Base Price</td><td id="price1"></td><td id="price2"></td><td id="price3"></td></tr>
+                        <tr><td class="spec-label">Type</td><td id="type1"></td><td id="type2"></td><td id="type3"></td></tr>
+                        <tr><td class="spec-label">Engine Power</td><td id="engine1"></td><td id="engine2"></td><td id="engine3"></td></tr>
+                        <tr><td class="spec-label">Warranty</td><td id="warranty1"></td><td id="warranty2"></td><td id="warranty3"></td></tr>
+                        <tr class="highlight-row"><td class="spec-label">Special Features</td><td id="features1"></td><td id="features2"></td><td id="features3"></td></tr>
+                        <tr><td class="spec-label">EMI (12 months)</td><td id="emi1"></td><td id="emi2"></td><td id="emi3"></td></tr>
+                        <tr><td class="spec-label"></td><td id="remove1"></td><td id="remove2"></td><td id="remove3"></td></tr>
+                    </tbody>
+                </table>
+
+                <div class="price-toggle-section">
+                    <h3>Price Comparison Toggle</h3>
+                    <div class="toggle-buttons">
+                        <button class="btn btn-primary" onclick="showBasePrice()">Base Price</button>
+                        <button class="btn btn-secondary" onclick="showWithTax()">With Tax (18%)</button>
+                        <button class="btn btn-secondary" onclick="showWithInsurance()">With Insurance</button>
+                    </div>
+                    <div class="price-display" id="priceDisplay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About AgroDirect</h4>
+                    <p>Your trusted marketplace for premium agricultural machinery and equipment.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="finance.html">Financing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Email: info@agrodirect.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroDirect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - AgroDirect</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">AgroDirect</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="compare.html">Compare</a></li>
+                <li><a href="finance.html">Finance</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Machinery Collection</h1>
+            <p>Browse our extensive range of farm equipment</p>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="typeFilter">Type:</label>
+                    <select id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="tractor">Tractors</option>
+                        <option value="harvester">Harvesters</option>
+                        <option value="implement">Implements</option>
+                        <option value="irrigation">Irrigation</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="engineFilter">Engine:</label>
+                    <select id="engineFilter">
+                        <option value="all">All Capacities</option>
+                        <option value="small">Below 50 HP</option>
+                        <option value="medium">50-100 HP</option>
+                        <option value="large">Above 100 HP</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="warrantyFilter">Warranty:</label>
+                    <select id="warrantyFilter">
+                        <option value="all">All Warranties</option>
+                        <option value="1">1 Year</option>
+                        <option value="2">2 Years</option>
+                        <option value="3">3 Years</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="sortPrice">Sort by Price</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <article class="product-card" data-type="tractor" data-engine="medium" data-warranty="3" data-price="1250000">
+                    <div class="product-image">
+                        <img src="jhon.webp" alt="John Deere 5075E">
+                        <span class="badge badge-featured">Featured</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>John Deere 5075E</h3>
+                        <p class="product-specs">🚜 Tractor | ⚡ 75 HP | 🛡️ 3-Year Warranty</p>
+                        <p class="product-description">Premium 4WD tractor with advanced hydraulics</p>
+                        <div class="product-footer">
+                            <span class="price">₹12,50,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'John Deere 5075E', 1250000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="harvester" data-engine="large" data-warranty="2" data-price="3200000">
+                    <div class="product-image">
+                        <img src="PREET-987-self.jpg" alt="Preet 987">
+                        <span class="badge badge-new">New</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Preet 987 Self-Propelled</h3>
+                        <p class="product-specs">🌾 Harvester | ⚡ 95 HP | 🛡️ 2-Year Warranty</p>
+                        <p class="product-description">Efficient harvester with automatic controls</p>
+                        <div class="product-footer">
+                            <span class="price">₹32,00,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Preet 987 Self-Propelled', 3200000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="implement" data-engine="small" data-warranty="1" data-price="125000">
+                    <div class="product-image">
+                        <img src="rotavator.jpg" alt="Mahindra Rotavator">
+                    </div>
+                    <div class="product-content">
+                        <h3>Mahindra Rotavator</h3>
+                        <p class="product-specs">⚙️ Implement | ⚡ 5.5 ft | 🛡️ 1-Year Warranty</p>
+                        <p class="product-description">Heavy-duty rotary tiller for soil preparation</p>
+                        <div class="product-footer">
+                            <span class="price">₹1,25,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Mahindra Rotavator', 125000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="tractor" data-engine="small" data-warranty="2" data-price="850000">
+                    <div class="product-image">
+                        <img src="Mahindra.webp" alt="Mahindra 475 DI">
+                    </div>
+                    <div class="product-content">
+                        <h3>Mahindra 475 DI</h3>
+                        <p class="product-specs">🚜 Tractor | ⚡ 42 HP | 🛡️ 2-Year Warranty</p>
+                        <p class="product-description">Compact tractor perfect for small farms</p>
+                        <div class="product-footer">
+                            <span class="price">₹8,50,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Mahindra 475 DI', 850000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="tractor" data-engine="medium" data-warranty="3" data-price="1875000">
+                    <div class="product-image">
+                        <img src="swaraj.webp" alt="Swaraj 855 FE">
+                    </div>
+                    <div class="product-content">
+                        <h3>Swaraj 855 FE</h3>
+                        <p class="product-specs">🚜 Tractor | ⚡ 55 HP | 🛡️ 3-Year Warranty</p>
+                        <p class="product-description">Fuel-efficient tractor with power steering</p>
+                        <div class="product-footer">
+                            <span class="price">₹18,75,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Swaraj 855 FE', 1875000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="implement" data-engine="small" data-warranty="2" data-price="95000">
+                    <div class="product-image">
+                        <img src="crop-cultivator.webp" alt="Cultivator">
+                    </div>
+                    <div class="product-content">
+                        <h3>Heavy Duty Cultivator</h3>
+                        <p class="product-specs">⚙️ Implement | ⚡ 9 Tines | 🛡️ 2-Year Warranty</p>
+                        <p class="product-description">Rigid cultivator for seedbed preparation</p>
+                        <div class="product-footer">
+                            <span class="price">₹95,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Heavy Duty Cultivator', 95000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="implement" data-engine="small" data-warranty="1" data-price="75000">
+                    <div class="product-image">
+                        <img src="seed.jpeg" alt="Seed Drill">
+                    </div>
+                    <div class="product-content">
+                        <h3>Multi-Crop Seed Drill</h3>
+                        <p class="product-specs">⚙️ Implement | ⚡ 11 Rows | 🛡️ 1-Year Warranty</p>
+                        <p class="product-description">Precision seeding with adjustable spacing</p>
+                        <div class="product-footer">
+                            <span class="price">₹75,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Multi-Crop Seed Drill', 75000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="tractor" data-engine="medium" data-warranty="3" data-price="1450000">
+                    <div class="product-image">
+                        <img src="sonalika.webp" alt="Sonalika DI 60">
+                    </div>
+                    <div class="product-content">
+                        <h3>Sonalika DI 60 RX</h3>
+                        <p class="product-specs">🚜 Tractor | ⚡ 60 HP | 🛡️ 3-Year Warranty</p>
+                        <p class="product-description">Powerful tractor with dual clutch system</p>
+                        <div class="product-footer">
+                            <span class="price">₹14,50,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Sonalika DI 60 RX', 1450000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-type="irrigation" data-engine="small" data-warranty="2" data-price="85000">
+                    <div class="product-image">
+                        <img src="drip.jpg" alt="Drip Irrigation System">
+                    </div>
+                    <div class="product-content">
+                        <h3>Drip Irrigation System</h3>
+                        <p class="product-specs">💧 Irrigation | ⚡ 1 Acre | 🛡️ 2-Year Warranty</p>
+                        <p class="product-description">Water-saving drip system for efficient irrigation</p>
+                        <div class="product-footer">
+                            <span class="price">₹85,000</span>
+                            <button class="btn btn-small btn-add-compare" onclick="addToCompare(this, 'Drip Irrigation System', 85000)">Add to Compare</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About AgroDirect</h4>
+                    <p>Your trusted marketplace for premium agricultural machinery and equipment.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="finance.html">Financing</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>Email: info@agrodirect.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AgroDirect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
